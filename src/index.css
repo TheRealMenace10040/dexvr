@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: oklch(0.17 0.004 250);
+  --bg-card: oklch(0.21 0.005 250);
+  --bg-tick: oklch(0.25 0.006 250);
+  --bg-tick-2: oklch(0.28 0.006 250);
+  --border: oklch(0.30 0.006 250);
+  --text: oklch(0.95 0.003 250);
+  --text-dim: oklch(0.75 0.008 250);
+  --text-muted: oklch(0.68 0.006 250);
+  --text-faint: oklch(0.55 0.006 250);
+
+  --mint: oklch(0.75 0.15 165);
+  --mint-bg: oklch(0.75 0.15 165 / 0.12);
+  --mint-border: oklch(0.75 0.15 165 / 0.3);
+  --mint-on: oklch(0.15 0.02 165);
+
+  --amber: oklch(0.75 0.15 70);
+  --amber-on: oklch(0.16 0.02 70);
+
+  --radius: 6px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--mint);
+  text-decoration: none;
+}
+
+a:hover {
+  color: oklch(0.82 0.13 165);
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+.placeholder-media {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--bg-tick),
+    var(--bg-tick) 12px,
+    var(--bg-tick-2) 12px,
+    var(--bg-tick-2) 24px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  border-radius: var(--radius);
+}

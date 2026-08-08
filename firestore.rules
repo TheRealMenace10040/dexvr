@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// This app has no login and no user-generated content — it's a read-only
+// dashboard. All writes (player-count snapshots, news items) come from the
+// GitHub Actions poller scripts using the Firebase Admin SDK, which
+// authenticates with a service account and bypasses these rules entirely.
+// The client (the website itself) only ever reads.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
