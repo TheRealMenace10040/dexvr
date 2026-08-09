@@ -21,9 +21,38 @@ function idFor(url) {
   return createHash('sha1').update(url).digest('hex').slice(0, 20);
 }
 
+const HTML_ENTITIES = {
+  '&amp;': '&',
+  '&#038;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#8217;': '’',
+  '&#8216;': '‘',
+  '&#8220;': '“',
+  '&#8221;': '”',
+  '&#8211;': '–',
+  '&#8212;': '—',
+  '&nbsp;': ' ',
+};
+
+/** Some feeds (Ghost, WordPress) embed literal HTML entities inside CDATA titles/content. */
+function decodeEntities(text) {
+  if (!text) return text;
+  return text
+    .replace(/&#x27;|&#39;/gi, "'")
+    .replace(/&#x22;/gi, '"')
+    .replace(/&#x2013;|&#x2014;/gi, '—')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&[a-z#0-9]+;/gi, (m) => HTML_ENTITIES[m] ?? m);
+}
+
 function stripHtml(html) {
   if (!html) return undefined;
-  return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  const plain = decodeEntities(html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim());
+  // Strip WordPress's "The post X appeared first on Y." feed boilerplate, however it got cut.
+  const withoutBoilerplate = plain.replace(/\s*The post .*/i, '').trim();
+  return (withoutBoilerplate || plain).slice(0, 400);
 }
 
 async function main() {
@@ -64,13 +93,13 @@ async function main() {
       batch.set(
         docRef,
         {
-          title: item.title,
+          title: decodeEntities(item.title),
           url: item.link,
           source: feed.source,
           tag,
           publishedAt,
           excerpt: excerpt || null,
-          author: item.creator || item.author || null,
+          author: decodeEntities(item.creator || item.author) || null,
         },
         { merge: true },
       );
