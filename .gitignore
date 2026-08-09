@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.firebase/
 
 # Never commit service-account credentials (used locally, stored as a GitHub
 # Actions secret in CI — see pollers/README.md).
