@@ -18,6 +18,9 @@ dist-ssr
 *service-account*.json
 *firebase-adminsdk*.json
 
+# Session handoff notes — internal working doc, not for the public repo.
+HANDOFF.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
