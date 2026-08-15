@@ -1,15 +1,61 @@
 rules_version = '2';
 
 // This app has no login and no user-generated content — it's a read-only
-// dashboard. All writes (player-count snapshots, news items) come from the
-// GitHub Actions poller scripts using the Firebase Admin SDK, which
-// authenticates with a service account and bypasses these rules entirely.
-// The client (the website itself) only ever reads.
+// dashboard for the general public. All writes to public-facing data (player
+// counts, news items) come from GitHub Actions poller scripts using the
+// Firebase Admin SDK, which authenticates with a service account and
+// bypasses these rules entirely. The client (the website itself) only ever
+// reads those collections.
+//
+// The one exception is `curationRequests`: Dennis's private "greenlight a
+// headline" flow (see /curate) has no real login (Firebase Auth needs Blaze
+// to enable on this project — see plan notes), so it's gated by a shared
+// secret instead. The secret itself lives in `adminTokens/config`, which is
+// fully closed to clients (read AND write) — it's only ever set via an
+// authenticated Firebase CLI session, and only ever compared against (never
+// returned) inside this rules file via get(). `curationRequests` write once
+// (create) with the secret attached, are never readable back by anyone
+// (including the submitter), and get picked up + applied by a trusted poller
+// using the Admin SDK, same pattern as the other pollers.
+//
+// IMPORTANT: this file must NOT use a public `match /{document=**} { allow
+// read: if true; ... }` catch-all — that would also expose adminTokens and
+// curationRequests. Each collection is listed explicitly instead.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
+    match /games/{id} {
       allow read: if true;
       allow write: if false;
+    }
+
+    match /newsItems/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /mods/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /stats/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /adminTokens/{id} {
+      allow read: if false;
+      allow write: if false;
+    }
+
+    match /curationRequests/{id} {
+      allow read: if false;
+      allow update: if false;
+      allow delete: if false;
+      allow create: if request.resource.data.secret is string
+        && request.resource.data.secret == get(/databases/$(database)/documents/adminTokens/config).data.value
+        && request.resource.data.action in ['feature', 'dismiss']
+        && request.resource.data.newsItemId is string;
     }
   }
 }
