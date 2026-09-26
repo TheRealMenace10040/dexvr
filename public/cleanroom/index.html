@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cleanroom EM Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(0.975 0.006 165);
+    --surface: #fff;
+    --field: oklch(0.985 0.004 165);
+    --ink: oklch(0.26 0.02 165);
+    --ink-2: oklch(0.42 0.02 165);
+    --muted: oklch(0.55 0.02 165);
+    --line: oklch(0.91 0.01 165);
+    --line-2: oklch(0.88 0.01 165);
+    --line-3: oklch(0.945 0.008 165);
+    --track: oklch(0.955 0.006 165);
+    --grid: oklch(0.93 0.008 165);
+    --accent: oklch(0.52 0.11 165);
+    --accent-fill: oklch(0.52 0.11 165 / 0.10);
+    --tab-on: oklch(0.30 0.03 165);
+    --ok: oklch(0.62 0.11 155);
+    --warn: oklch(0.76 0.13 80);
+    --warn-ink: oklch(0.60 0.11 80);
+    --bad: oklch(0.58 0.17 25);
+    --orange: oklch(0.66 0.15 45);
+    --olive: oklch(0.72 0.07 120);
+    --capa: oklch(0.45 0.06 25);
+    --ok-bg: oklch(0.975 0.02 155);   --ok-fg: oklch(0.40 0.07 155);  --ok-bd: oklch(0.88 0.05 155);
+    --warn-bg: oklch(0.975 0.03 85);  --warn-fg: oklch(0.44 0.08 65); --warn-bd: oklch(0.87 0.07 85);
+    --bad-bg: oklch(0.972 0.02 25);   --bad-fg: oklch(0.44 0.12 25);  --bad-bd: oklch(0.86 0.07 25);
+    --on-strong: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: oklch(0.19 0.012 165);
+      --surface: oklch(0.23 0.014 165);
+      --field: oklch(0.26 0.014 165);
+      --ink: oklch(0.93 0.01 165);
+      --ink-2: oklch(0.80 0.015 165);
+      --muted: oklch(0.68 0.02 165);
+      --line: oklch(0.32 0.015 165);
+      --line-2: oklch(0.36 0.015 165);
+      --line-3: oklch(0.29 0.012 165);
+      --track: oklch(0.30 0.012 165);
+      --grid: oklch(0.30 0.012 165);
+      --accent: oklch(0.72 0.12 165);
+      --accent-fill: oklch(0.72 0.12 165 / 0.14);
+      --tab-on: oklch(0.72 0.10 165);
+      --warn-ink: oklch(0.80 0.12 80);
+      --bad: oklch(0.68 0.17 25);
+      --capa: oklch(0.78 0.10 25);
+      --ok-bg: oklch(0.28 0.04 155);  --ok-fg: oklch(0.86 0.08 155);  --ok-bd: oklch(0.40 0.06 155);
+      --warn-bg: oklch(0.29 0.05 80); --warn-fg: oklch(0.88 0.10 85);  --warn-bd: oklch(0.44 0.08 80);
+      --bad-bg: oklch(0.28 0.05 25);  --bad-fg: oklch(0.86 0.09 25);   --bad-bd: oklch(0.44 0.10 25);
+      --on-strong: oklch(0.17 0.01 165);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: oklch(0.19 0.012 165);
+    --surface: oklch(0.23 0.014 165);
+    --field: oklch(0.26 0.014 165);
+    --ink: oklch(0.93 0.01 165);
+    --ink-2: oklch(0.80 0.015 165);
+    --muted: oklch(0.68 0.02 165);
+    --line: oklch(0.32 0.015 165);
+    --line-2: oklch(0.36 0.015 165);
+    --line-3: oklch(0.29 0.012 165);
+    --track: oklch(0.30 0.012 165);
+    --grid: oklch(0.30 0.012 165);
+    --accent: oklch(0.72 0.12 165);
+    --accent-fill: oklch(0.72 0.12 165 / 0.14);
+    --tab-on: oklch(0.72 0.10 165);
+    --warn-ink: oklch(0.80 0.12 80);
+    --bad: oklch(0.68 0.17 25);
+    --capa: oklch(0.78 0.10 25);
+    --ok-bg: oklch(0.28 0.04 155);  --ok-fg: oklch(0.86 0.08 155);  --ok-bd: oklch(0.40 0.06 155);
+    --warn-bg: oklch(0.29 0.05 80); --warn-fg: oklch(0.88 0.10 85);  --warn-bd: oklch(0.44 0.08 80);
+    --bad-bg: oklch(0.28 0.05 25);  --bad-fg: oklch(0.86 0.09 25);   --bad-bd: oklch(0.44 0.10 25);
+    --on-strong: oklch(0.17 0.01 165);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  input, select, button { font-family: inherit; color: inherit; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .eyebrow { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .wrap { min-height: 100vh; padding: 28px 32px 56px; max-width: 1560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .sub { font-size: 12px; color: var(--muted); }
+
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .head-meta { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; }
+  .head-meta > div { display: flex; flex-direction: column; gap: 4px; }
+  .head-meta .val { font-size: 13px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .kpi { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .kpi .big { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi .unit { font-size: 12px; color: var(--muted); }
+
+  .filters { padding: 14px 18px; display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field select, .field input { appearance: none; border: 1px solid var(--line-2); border-radius: 3px; background: var(--field); padding: 9px 12px; font-size: 14px; max-width: 100%; }
+  .field select { padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .tabs { display: flex; border: 1px solid var(--line-2); border-radius: 3px; overflow: hidden; flex-wrap: wrap; }
+  .tabs button { border: none; border-left: 1px solid var(--line-3); background: var(--surface); color: var(--muted); padding: 9px 16px; font-size: 13px; cursor: pointer; }
+  .tabs button:first-child { border-left: none; }
+  .tabs button[aria-pressed="true"] { background: var(--tab-on); color: var(--on-strong); }
+  .btn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 3px; padding: 9px 16px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; }
+  .panel { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .panel-head > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+  .legend { display: flex; gap: 16px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+  .legend > div { display: flex; align-items: center; gap: 6px; }
+  .legend .sw { display: block; }
+
+  .chart { display: flex; gap: 10px; }
+  .ylabels { position: relative; font-size: 10px; color: var(--muted); height: 250px; text-align: right; min-width: 38px; }
+  .ylabels div { position: absolute; right: 0; transform: translateY(-50%); white-space: nowrap; }
+  .plot-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .plot { position: relative; height: 250px; }
+  .plot svg { width: 100%; height: 250px; display: block; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); transform: translate(-50%, -50%); pointer-events: none; }
+  .xlabels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+
+  .pareto { display: flex; flex-direction: column; gap: 12px; }
+  .pareto-row { display: flex; flex-direction: column; gap: 5px; }
+  .pareto-row .top { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+  .pareto-row .top .mono { color: var(--muted); }
+  .bar { height: 8px; background: var(--track); border-radius: 2px; overflow: hidden; }
+  .bar div { height: 100%; }
+  .empty { font-size: 13px; color: var(--muted); padding: 12px 0; }
+
+  .matrix { display: flex; flex-direction: column; gap: 8px; }
+  .mrow { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line-3); }
+  .mrow .name { font-size: 14px; font-weight: 500; }
+  .mrow .meta { font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; }
+  .cells { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cell { border: 1px solid; border-radius: 3px; padding: 8px 12px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+  .cell .n { font-size: 12.5px; font-weight: 500; }
+  .cell .d { font-size: 10.5px; opacity: 0.85; }
+  .cell.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+  .cell.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+  .cell.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
+  .cell.active { color: var(--on-strong); }
+  .cell.active.ok { background: var(--ok); border-color: var(--ok); }
+  .cell.active.warn { background: var(--warn); border-color: var(--warn); }
+  .cell.active.bad { background: var(--bad); border-color: var(--bad); }
+
+  .log { padding: 20px 22px 8px; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 0 14px 10px 0; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 14px 9px 0; }
+  td:last-child { padding-right: 0; }
+  tbody tr { border-bottom: 1px solid var(--line-3); }
+  .nw { white-space: nowrap; }
+  .num { text-align: right; }
+  .dim { color: var(--ink-2); }
+  .f1 { color: var(--warn-ink); }
+  .f2 { color: var(--bad); }
+  .pill { display: inline-flex; align-items: center; font-size: 10.5px; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 2px; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad-fg); }
+  .capa { color: var(--capa); }
+
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 20px 16px 40px; }
+    h1 { font-size: 24px; }
+    .kpi .big { font-size: 28px; }
+    .mrow { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .cell { min-width: 0; flex: 1 1 140px; }
+    .field { min-width: 0 !important; width: 100%; }
+    .xlabels div:nth-child(even) { visibility: hidden; }
+  }
+  @media (max-width: 440px) {
+    .kpis { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div class="eyebrow" style="font-size:11px; letter-spacing:0.14em;">Site 04 · Medical Device Manufacturing</div>
+      <h1>Cleanroom Environmental &amp; Quality Dashboard</h1>
+    </div>
+    <div class="head-meta">
+      <div><div class="eyebrow">Monitoring window</div><div class="mono val">15–17 Aug 2026 · 6 h interval</div></div>
+      <div><div class="eyebrow">Records in view</div><div class="mono val" id="recordsInView"></div></div>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card filters">
+    <div class="field" style="min-width:240px;">
+      <label class="eyebrow" for="cleanroom">Cleanroom</label>
+      <select id="cleanroom"></select>
+    </div>
+    <div class="field" style="min-width:260px;">
+      <label class="eyebrow" for="subroom">Sub-room / Suite</label>
+      <select id="subroom"></select>
+    </div>
+    <div class="field">
+      <span class="eyebrow">Status</span>
+      <div class="tabs" id="statusTabs" role="group" aria-label="Status filter"></div>
+    </div>
+    <div class="field" style="flex:1; min-width:220px;">
+      <label class="eyebrow" for="query">Search log</label>
+      <input id="query" type="search" placeholder="CAPA ID, suite, analyst, root cause…" autocomplete="off">
+    </div>
+    <button class="btn" id="reset" type="button">Reset filters</button>
+  </section>
+
+  <section class="split">
+    <div class="card panel">
+      <div class="panel-head">
+        <div>
+          <h2>Particulate trend — 0.5 µm</h2>
+          <div class="sub"><span id="chartScope"></span> · plotted as % of the applicable ISO Class limit</div>
+        </div>
+        <div class="legend mono">
+          <div><span class="sw" style="width:14px; height:2px; background:var(--accent);"></span>Mean</div>
+          <div><span class="sw" style="width:14px; height:2px; background:var(--bad);"></span>ISO limit</div>
+          <div><span class="sw" style="width:8px; height:8px; border-radius:50%; background:var(--bad);"></span>OOS reading</div>
+        </div>
+      </div>
+      <div class="chart">
+        <div class="ylabels mono" id="yLabels"></div>
+        <div class="plot-col">
+          <div class="plot" id="plot">
+            <svg viewBox="0 0 980 250" preserveAspectRatio="none" aria-label="Mean particulate as percent of ISO limit over time">
+              <path id="pGrid" stroke="var(--grid)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"></path>
+              <path id="pArea" fill="var(--accent-fill)" stroke="none"></path>
+              <path id="pThresh" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="6 5" fill="none" vector-effect="non-scaling-stroke"></path>
+              <path id="pLine" stroke="var(--accent)" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"></path>
+            </svg>
+          </div>
+          <div class="xlabels mono" id="xLabels"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card panel" style="gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <h2>Root cause Pareto</h2>
+        <div class="sub">Assigned categories for Warning and OOS events in view</div>
+      </div>
+      <div class="pareto" id="pareto"></div>
+    </div>
+  </section>
+
+  <section class="card panel" style="gap:18px;">
+    <div class="panel-head" style="align-items:flex-end;">
+      <div>
+        <h2>Facility matrix</h2>
+        <div class="sub">Latest reading per sub-room. Click a sub-room to filter the dashboard.</div>
+      </div>
+      <div class="legend mono" style="gap:18px;">
+        <div><span class="sw" style="width:9px; height:9px; background:var(--ok);"></span>Compliant</div>
+        <div><span class="sw" style="width:9px; height:9px; background:var(--warn);"></span>Warning</div>
+        <div><span class="sw" style="width:9px; height:9px; background:var(--bad);"></span>Action required</div>
+      </div>
+    </div>
+    <div class="matrix" id="matrix"></div>
+  </section>
+
+  <section class="card panel log">
+    <div class="panel-head" style="align-items:flex-end;">
+      <div>
+        <h2>Environmental monitoring &amp; CAPA audit log</h2>
+        <div class="sub">Attributable, contemporaneous, original, accurate. Records are append-only; flags shown per parameter.</div>
+      </div>
+      <div class="mono" style="font-size:11px; color:var(--muted);" id="showing"></div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div style="padding:6px 0 14px;" id="moreWrap" hidden>
+      <button class="btn" id="more" type="button">Load 25 more records</button>
+    </div>
+    <div style="padding:22px 0 30px; font-size:13px; color:var(--muted);" id="noRows" hidden>No records match these filters.</div>
+  </section>
+</div>
+
+<script>
+(() => {
+  // ---- Simulated data (seeded, so it's identical on every load) ----
+  const ISO = { 5: 3520, 6: 35200, 7: 352000, 8: 3520000 };
+  const CR = [
+    { id: 'CR-01', name: 'Cleanroom Alpha', iso: 5, zone: 'Hood Zone', subs: ['Suite A', 'Hood Line 1', 'Pass-Through Box'] },
+    { id: 'CR-02', name: 'Cleanroom Beta', iso: 5, zone: 'Critical Processing', subs: ['Suite A', 'Suite B', 'Compressed Air Line Monitor Point'] },
+    { id: 'CR-03', name: 'Cleanroom Gamma', iso: 6, zone: 'Buffer Suite', subs: ['Suite A', 'Suite B', 'Pass-Through Box', 'Compressed Air Line Monitor Point'] },
+    { id: 'CR-04', name: 'Cleanroom Delta', iso: 7, zone: 'Assembly', subs: ['Suite A', 'Suite B', 'Suite C', 'Line 4 Staging', 'Pass-Through Box'] },
+    { id: 'CR-05', name: 'Cleanroom Epsilon', iso: 7, zone: 'Packaging', subs: ['Suite A', 'Suite B'] },
+    { id: 'CR-06', name: 'Cleanroom Zeta', iso: 8, zone: 'Air Lock & Gown Room', subs: ['Gown Room'] },
+    { id: 'CR-07', name: 'Cleanroom Eta', iso: 8, zone: 'General Prep', subs: ['Suite A', 'Suite B', 'Compressed Air Line Monitor Point'] }
+  ];
+  const CAUSES = ['HVAC HEPA Filter Saturation', 'Aseptic Protocol Breach', 'Compressed Air Line Contamination', 'Incubator Temp Excursion', 'Gowning Sequence Deviation'];
+  const ANALYSTS = ['R. Okonkwo (QC-114)', 'M. Halvorsen (QC-207)', 'J. Trần (EM-051)', 'A. Bhattacharya (QC-188)', 'L. Ferreira (EM-033)', 'D. Kowalski (QC-142)'];
+  const STATUSES = ['All', 'Compliant', 'Warning', 'OOS Event'];
+  const COLUMNS = ['Timestamp (UTC)', 'Cleanroom', 'Sub-room', '0.5 µm /m³', 'CFU', 'Temp °C', 'RH %', 'ΔP Pa', 'Status', 'CAPA ID', 'Root cause', 'Analyst'];
+  const OOS = 'Action Required (OOS)';
+
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = d => d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+  const num = n => n.toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function build() {
+    const r = rng(20260818);
+    const start = Date.UTC(2026, 7, 15, 0, 0);
+    const steps = 12, stepMs = 6 * 3600 * 1000;
+    const recs = [];
+    let capa = 891;
+    CR.forEach(room => {
+      const limit = ISO[room.iso];
+      room.subs.forEach((sub, si) => {
+        const air = /Compressed Air/.test(sub), gate = /Pass-Through|Gown/.test(sub);
+        const drift = air ? 0.34 : gate ? 0.26 : 0.14 + si * 0.02;
+        for (let t = 0; t < steps; t++) {
+          const wave = Math.sin((t / steps) * Math.PI * 2 + si) * 0.09;
+          const spike = r() < (air ? 0.16 : gate ? 0.10 : 0.055) ? 0.75 + r() * 0.75 : 0;
+          const pct = Math.max(0.05, drift + wave + r() * 0.16 + spike);
+          const particles = Math.round(limit * pct);
+          const cfuLimit = room.iso <= 5 ? 1 : room.iso === 6 ? 3 : room.iso === 7 ? 10 : 25;
+          const cfu = Math.max(0, Math.round(cfuLimit * (pct * 0.8 + r() * 0.3)));
+          const temp = +(20.9 + (r() - 0.5) * 1.6 + (spike > 1.2 ? 1.7 : 0)).toFixed(1);
+          const rh = +(38 + (r() - 0.5) * 14 + (spike > 1.2 ? 9 : 0)).toFixed(1);
+          const dp = +((room.iso <= 5 ? 17 : room.iso === 6 ? 14 : room.iso === 7 ? 11 : 8) + (r() - 0.5) * 5 - (spike > 1 ? 6 : 0)).toFixed(1);
+          const flags = {
+            particles: pct >= 1 ? 2 : pct >= 0.6 ? 1 : 0,
+            cfu: cfu > cfuLimit ? 2 : cfu === cfuLimit ? 1 : 0,
+            temp: temp < 20 || temp > 22 ? 2 : temp < 20.3 || temp > 21.7 ? 1 : 0,
+            rh: rh < 30 || rh > 50 ? 2 : rh < 33 || rh > 47 ? 1 : 0,
+            dp: dp < 5 ? 2 : dp < 7 ? 1 : 0
+          };
+          const worst = Math.max(flags.particles, flags.cfu, flags.temp, flags.rh, flags.dp);
+          const status = worst === 2 ? OOS : worst === 1 ? 'Warning' : 'Compliant';
+          let cause = 'Normal Baseline';
+          if (worst === 2) cause = air ? CAUSES[2] : flags.temp === 2 ? CAUSES[3] : gate ? CAUSES[4] : r() < 0.55 ? CAUSES[0] : CAUSES[1];
+          else if (worst === 1) cause = air ? CAUSES[2] : r() < 0.5 ? CAUSES[0] : CAUSES[4];
+          recs.push({
+            ts: fmt(new Date(start + t * stepMs)), time: start + t * stepMs, slot: t,
+            roomId: room.id, room: room.name, iso: room.iso, zone: room.zone, sub, limit,
+            particles, pct, cfu, cfuLimit, temp, rh, dp, flags, status, cause,
+            capa: worst === 2 ? 'CAPA-2026-0' + capa++ : '—',
+            resolveHrs: worst === 2 ? Math.round(6 + r() * 46) : null,
+            open: worst === 2 && r() < 0.42,
+            analyst: ANALYSTS[Math.floor(r() * ANALYSTS.length)]
+          });
+        }
+      });
+    });
+    return recs;
+  }
+  const DATA = build();
+  const TOTAL_SUBS = CR.reduce((a, c) => a + c.subs.length, 0);
+
+  // ---- State ----
+  const DEFAULTS = { cleanroom: 'all', subroom: 'all', status: 'All', query: '', page: 25 };
+  let s = Object.assign({}, DEFAULTS);
+  const set = patch => { s = Object.assign({}, s, patch); render(); };
+
+  const $ = id => document.getElementById(id);
+  const cls = st => st === 'Compliant' ? 'ok' : st === 'Warning' ? 'warn' : 'bad';
+  const flagCls = f => f === 2 ? 'f2' : f === 1 ? 'f1' : '';
+
+  // ---- Static bits ----
+  $('thead').innerHTML = COLUMNS.map(c => `<th>${esc(c)}</th>`).join('');
+  $('cleanroom').innerHTML = `<option value="all">All cleanrooms (${CR.length})</option>` +
+    CR.map(c => `<option value="${c.id}">${esc(c.name)} — ISO ${c.iso} / ${esc(c.zone)}</option>`).join('');
+  $('cleanroom').addEventListener('change', e => set({ cleanroom: e.target.value, subroom: 'all', page: 25 }));
+  $('subroom').addEventListener('change', e => set({ subroom: e.target.value, page: 25 }));
+  $('query').addEventListener('input', e => set({ query: e.target.value, page: 25 }));
+  $('reset').addEventListener('click', () => set(Object.assign({}, DEFAULTS)));
+  $('more').addEventListener('click', () => set({ page: s.page + 25 }));
+  $('statusTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set({ status: b.dataset.status, page: 25 }); });
+  $('matrix').addEventListener('click', e => { const b = e.target.closest('button.cell'); if (b) set({ cleanroom: b.dataset.room, subroom: b.dataset.sub, page: 25 }); });
+
+  function render() {
+    // filter
+    let recs = DATA.filter(d =>
+      (s.cleanroom === 'all' || d.roomId === s.cleanroom) &&
+      (s.subroom === 'all' || d.sub === s.subroom) &&
+      (s.status === 'All' || (s.status === 'OOS Event' ? d.status === OOS : d.status === s.status))
+    );
+    const q = s.query.trim().toLowerCase();
+    if (q) recs = recs.filter(d => (d.capa + ' ' + d.room + ' ' + d.sub + ' ' + d.cause + ' ' + d.analyst + ' ' + d.status + ' ' + d.ts).toLowerCase().includes(q));
+    const room = CR.find(c => c.id === s.cleanroom);
+
+    // controls
+    $('cleanroom').value = s.cleanroom;
+    $('subroom').innerHTML = `<option value="all">All sub-rooms (${room ? room.subs.length : TOTAL_SUBS})</option>` +
+      (room ? room.subs : []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+    $('subroom').value = s.subroom;
+    if ($('query').value !== s.query) $('query').value = s.query;
+    $('statusTabs').innerHTML = STATUSES.map(t => `<button type="button" data-status="${t}" aria-pressed="${s.status === t}">${t}</button>`).join('');
+
+    // KPIs
+    const oos = recs.filter(d => d.status === OOS);
+    const compliant = recs.filter(d => d.status === 'Compliant').length;
+    const openAlerts = oos.filter(d => d.open).length;
+    const mttr = oos.length ? oos.reduce((a, d) => a + d.resolveHrs, 0) / oos.length : 0;
+    const suites = new Set(recs.map(d => d.roomId + d.sub)).size;
+    const rate = recs.length ? (compliant / recs.length) * 100 : 0;
+    const kpis = [
+      { label: 'Active suites in view', value: suites, unit: 'of ' + TOTAL_SUBS, sub: (room ? room.name + ' · ISO Class ' + room.iso : 'All ' + CR.length + ' cleanrooms') + ' monitored', color: 'var(--ink)' },
+      { label: 'Overall compliance rate', value: rate.toFixed(1) + '%', unit: '', sub: compliant + ' compliant of ' + recs.length + ' readings', color: rate >= 95 ? 'var(--ok)' : rate >= 85 ? 'var(--warn-ink)' : 'var(--bad)' },
+      { label: 'Open OOS / CAPA alerts', value: openAlerts, unit: 'of ' + oos.length + ' events', sub: (oos.length - openAlerts) + ' closed and verified', color: openAlerts ? 'var(--bad)' : 'var(--ok)' },
+      { label: 'Mean time to resolution', value: mttr ? mttr.toFixed(1) : '—', unit: 'hrs', sub: 'Investigation opened to CAPA closure', color: 'var(--ink)' }
+    ];
+    $('kpis').innerHTML = kpis.map(k => `
+      <div class="card kpi">
+        <div class="eyebrow">${esc(k.label)}</div>
+        <div style="display:flex; align-items:baseline; gap:6px;">
+          <div class="big" style="color:${k.color}">${esc(k.value)}</div>
+          <div class="mono unit">${esc(k.unit)}</div>
+        </div>
+        <div class="sub">${esc(k.sub)}</div>
+      </div>`).join('');
+    $('recordsInView').textContent = num(recs.length) + ' / ' + num(DATA.length);
+
+    // Trend chart: mean % of limit per 6 h slot
+    const pts = [];
+    for (let t = 0; t < 12; t++) {
+      const at = recs.filter(d => d.slot === t);
+      if (at.length) pts.push({ t, mean: at.reduce((a, d) => a + d.pct, 0) / at.length * 100, oos: at.some(d => d.status === OOS), ts: at[0].ts });
+    }
+    const ymax = Math.max(130, Math.ceil((Math.max.apply(null, pts.length ? pts.map(p => p.mean) : [100]) + 15) / 10) * 10);
+    const W = 980, H = 250, T = 12, B = 12;
+    const X = t => (t / 11) * (W - 6) + 3;
+    const Y = v => H - B - (v / ymax) * (H - T - B);
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.mean).toFixed(1)).join(' ');
+    const area = pts.length ? line + ' L' + X(pts[pts.length - 1].t).toFixed(1) + ' ' + (H - B) + ' L' + X(pts[0].t).toFixed(1) + ' ' + (H - B) + ' Z' : '';
+    let grid = '';
+    for (let i = 1; i <= 3; i++) { const y = Y(ymax * i / 4).toFixed(1); grid += 'M0 ' + y + ' L' + W + ' ' + y + ' '; }
+    $('pGrid').setAttribute('d', grid);
+    $('pArea').setAttribute('d', area);
+    $('pLine').setAttribute('d', line);
+    $('pThresh').setAttribute('d', 'M0 ' + Y(100).toFixed(1) + ' L' + W + ' ' + Y(100).toFixed(1));
+    $('plot').querySelectorAll('.dot').forEach(n => n.remove());
+    pts.filter(p => p.oos).forEach(p => {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.left = (X(p.t) / W * 100).toFixed(2) + '%';
+      dot.style.top = Y(p.mean).toFixed(1) + 'px';
+      $('plot').appendChild(dot);
+    });
+    $('yLabels').innerHTML = [4, 3, 2, 1, 0].map(i => `<div style="top:${Y(ymax * i / 4).toFixed(1)}px">${Math.round(ymax * i / 4)}%</div>`).join('');
+    $('xLabels').innerHTML = pts.filter((_, i) => i % 2 === 0).map(p => `<div>${esc(p.ts.slice(5).replace(' ', ' · '))}</div>`).join('');
+    $('chartScope').textContent = (room ? room.name : 'Facility-wide mean') + (s.subroom !== 'all' ? ' · ' + s.subroom : '');
+
+    // Pareto
+    const counts = {};
+    recs.filter(d => d.cause !== 'Normal Baseline').forEach(d => { counts[d.cause] = (counts[d.cause] || 0) + 1; });
+    const list = Object.keys(counts).map(k => ({ k, n: counts[k] })).sort((a, b) => b.n - a.n);
+    const top = list.length ? list[0].n : 1;
+    const total = list.reduce((a, x) => a + x.n, 0) || 1;
+    const pColors = ['var(--bad)', 'var(--orange)', 'var(--warn)'];
+    $('pareto').innerHTML = list.length ? list.map((x, i) => `
+      <div class="pareto-row">
+        <div class="top"><span>${esc(x.k)}</span><span class="mono">${x.n} · ${Math.round(x.n / total * 100)}%</span></div>
+        <div class="bar"><div style="width:${Math.max(4, x.n / top * 100).toFixed(1)}%; background:${pColors[i] || 'var(--olive)'}"></div></div>
+      </div>`).join('') : '<div class="empty">No excursions in the current selection.</div>';
+
+    // Facility matrix (independent of filters, driven by latest reading)
+    $('matrix').innerHTML = CR.map(r => `
+      <div class="mrow">
+        <div style="display:flex; flex-direction:column; gap:3px;">
+          <div class="name">${esc(r.name)}</div>
+          <div class="mono meta">ISO Class ${r.iso} · ${esc(r.zone)} · limit ${num(ISO[r.iso])}/m³</div>
+        </div>
+        <div class="cells">${r.subs.map(sub => {
+          const hist = DATA.filter(d => d.roomId === r.id && d.sub === sub);
+          const last = hist[hist.length - 1];
+          const active = s.cleanroom === r.id && s.subroom === sub;
+          return `<button type="button" class="cell ${cls(last.status)}${active ? ' active' : ''}" data-room="${r.id}" data-sub="${esc(sub)}" aria-pressed="${active}">
+            <span class="n">${esc(sub)}</span>
+            <span class="mono d">${Math.round(last.pct * 100)}% of limit · ${last.cfu} CFU · ${last.temp}°C</span>
+          </button>`;
+        }).join('')}</div>
+      </div>`).join('');
+
+    // Audit log
+    const sorted = recs.slice().sort((a, b) => b.time - a.time || a.room.localeCompare(b.room));
+    const rows = sorted.slice(0, s.page);
+    $('tbody').innerHTML = rows.map(d => `
+      <tr>
+        <td class="mono nw dim">${d.ts}</td>
+        <td class="nw">${esc(d.room)}</td>
+        <td class="nw dim">${esc(d.sub)}</td>
+        <td class="mono num ${flagCls(d.flags.particles)}">${num(d.particles)}</td>
+        <td class="mono num ${flagCls(d.flags.cfu)}">${d.cfu}/${d.cfuLimit}</td>
+        <td class="mono num ${flagCls(d.flags.temp)}">${d.temp.toFixed(1)}</td>
+        <td class="mono num ${flagCls(d.flags.rh)}">${d.rh.toFixed(1)}</td>
+        <td class="mono num ${flagCls(d.flags.dp)}">${d.dp.toFixed(1)}</td>
+        <td class="nw"><span class="mono pill ${cls(d.status)}">${d.status === OOS ? 'OOS' : d.status.toUpperCase()}</span></td>
+        <td class="mono nw capa">${d.capa}</td>
+        <td class="dim">${esc(d.cause)}</td>
+        <td class="nw dim">${esc(d.analyst)}</td>
+      </tr>`).join('');
+    $('showing').textContent = 'Showing ' + rows.length + ' of ' + num(recs.length) + ' filtered records';
+    $('moreWrap').hidden = sorted.length <= rows.length;
+    $('noRows').hidden = rows.length > 0;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
